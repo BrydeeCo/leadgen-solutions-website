@@ -46,8 +46,7 @@
     run();
   }
 
-  var form = document.querySelector('form.lead-form');
-  if (!form) return;
+  Array.prototype.forEach.call(document.querySelectorAll('form.lead-form'), function (form) {
   var msg = form.querySelector('.form-msg');
   function say(text, ok) {
     msg.textContent = text;
@@ -110,5 +109,6 @@
         say('That did not send. Please call 0422 411 864 or email ' + EMAIL + '.', false);
       })
       .then(function () { btn.disabled = false; });
+  });
   });
 })();
